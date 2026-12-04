@@ -553,9 +553,16 @@ services:
       <<: *vllm-env
       VLLM_MAX_AUDIO_CLIP_FILESIZE_MB: ${VLLM_MAX_AUDIO_CLIP_FILESIZE_MB:-200}
       # vLLM >=0.26 rejects audio longer than this many decoded seconds
-      # (upstream default 600). 0 disables the check; keep it bounded so a
+      # (upstream default 600). 0 rejects every upload; keep it bounded so a
       # small compressed upload can't expand into tens of GB of PCM.
       VLLM_MAX_AUDIO_DECODE_DURATION_S: ${VLLM_MAX_AUDIO_DECODE_DURATION_S:-14400}
+      # vLLM >=0.30 also rejects audio whose decoded float32 PCM exceeds this
+      # many bytes, counted at the file's own rate and channels (frames x
+      # channels x 4). The upstream default (256 MiB) is 70 minutes of 16 kHz
+      # mono, so unset it binds long before the duration above; 1 GiB covers
+      # that duration at 16 kHz mono. The buffer is the container's RAM, and
+      # 0 rejects every upload.
+      VLLM_MAX_AUDIO_DECODE_BYTES: ${VLLM_MAX_AUDIO_DECODE_BYTES:-1073741824}
     volumes:
       - huggingface-cache:/home/app/.cache/huggingface/hub
       - media-tmp:/tmp
