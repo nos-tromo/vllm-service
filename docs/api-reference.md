@@ -206,8 +206,19 @@ curl http://vllm-router:4000/v1/audio/transcriptions \
   -F file="@recording.mp3"
 ```
 
-The maximum accepted file size defaults to 200 MB and can be raised with
-`VLLM_MAX_AUDIO_CLIP_FILESIZE_MB` in `.env`.
+vLLM applies three limits to one upload, each set in `.env` under vLLM's own
+name; a request over any of them gets HTTP 400:
+
+| Limit | Variable | Default |
+|---|---|---|
+| file size | `VLLM_MAX_AUDIO_CLIP_FILESIZE_MB` | 200 MB |
+| decoded length | `VLLM_MAX_AUDIO_DECODE_DURATION_S` | 14400 s (4 h) |
+| decoded float32 PCM | `VLLM_MAX_AUDIO_DECODE_BYTES` | 1073741824 (1 GiB) |
+
+The PCM bytes are counted at the file's own sample rate and channel count
+(frames × channels × 4), before vLLM resamples to 16 kHz mono: 1 GiB is
+4 h 39 min of 16 kHz mono but 46 min of 48 kHz stereo. Raise it for long
+uploads at a higher rate; the buffer is held in the `asr` container's RAM.
 
 The `asr-only` shape exposes the same contract on CPU at
 `http://asr-only:8000/v1/audio/transcriptions` with no Bearer auth (CPU
