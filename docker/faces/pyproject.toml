@@ -8,7 +8,7 @@ dependencies = [
     "fastapi>=0.165.0",
     "uvicorn[standard]>=0.54.0",
     "pydantic>=2.14.4",
-    "huggingface-hub>=0.34",
+    "huggingface-hub>=2.5.0",
     "anyio>=4",
 ]
 
