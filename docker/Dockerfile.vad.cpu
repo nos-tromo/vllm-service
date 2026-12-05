@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:e91362c13eaf2fbe46161077a5a0092d14a01f5de3684e78d9f66484988e8fce
+FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:5c2b00914b14a8040e388dba53795b0d255047cb88feeef2d91d41504af2dc02
 
 # curl for the docker-compose /health probe; ffmpeg decodes arbitrary uploaded
 # containers to 16 kHz mono PCM before Silero runs; build-essential covers any
