@@ -1,7 +1,7 @@
 # Stage 1: export the locked closure (docker/diarize/uv.lock) as a hash-pinned
 # requirements file. uv runs here only; the runtime stage installs the file with
 # pip, so the PyTorch base needs no uv.
-FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:e91362c13eaf2fbe46161077a5a0092d14a01f5de3684e78d9f66484988e8fce AS lock
+FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:5c2b00914b14a8040e388dba53795b0d255047cb88feeef2d91d41504af2dc02 AS lock
 
 WORKDIR /build
 COPY docker/diarize/pyproject.toml docker/diarize/uv.lock /build/
