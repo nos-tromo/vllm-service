@@ -5,7 +5,7 @@ version = "0.0.0"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     # The release the eval reports were measured on (eval/reports/); 4.1.x needs its own eval.
-    "pyannote.audio==4.0.7",
+    "pyannote.audio==4.1.1",
     # Its helper libraries at the versions the root uv.lock's eval-run group resolves.
     "pyannote.core==6.1.0",
     "pyannote.database==6.3.0",
