@@ -114,3 +114,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # The eval reports were measured on this pyannote.audio; a newer minor or
+    # major needs its own eval, so it moves deliberately. Security updates
+    # still open.
+    ignore:
+      - dependency-name: "pyannote-audio"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
