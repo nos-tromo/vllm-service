@@ -16,9 +16,13 @@ RUN apt-get update \
 # standalone Python that ships with the astral/uv image); --compile-bytecode
 # pre-compiles .pyc files to match pip's behavior so first-run import isn't
 # slowed by JIT bytecode compilation.
+# Pinned to the torch of the CUDA base images; move them together
+# (eval/tests/test_cpu_torch_pins.py). Unpinned, it resolved to torch 2.16,
+# which removed torch.jit.script; transformers' DeBERTa-v2 module calls that
+# at import.
 RUN uv pip install --system --no-cache --compile-bytecode \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch
+    torch==2.11.0
 
 # Same pinned gliner.serve commit as Dockerfile.gliner.cuda so the request /
 # response shape matches the CUDA variant. No torchao — int8 quantization

@@ -15,9 +15,12 @@ RUN apt-get update \
 # image serves BOTH the full-stack `vad` service and the standalone `vad-only`
 # shape (no `.cuda` variant). torchaudio is included because the silero-vad
 # utility modules import it, even though we decode via ffmpeg.
+# Pinned to the torch of the CUDA base images; move them together
+# (eval/tests/test_cpu_torch_pins.py). Unpinned, it resolved to torch 2.16,
+# which removed torch.jit.load, so Silero's JIT model no longer loaded.
 RUN uv pip install --system --no-cache --compile-bytecode \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch torchaudio
+    torch==2.11.0 torchaudio==2.11.0
 
 # silero-vad bundles its model weights in the wheel — nothing is fetched at
 # runtime, so this shape is airgap-clean out of the box.
@@ -28,6 +31,10 @@ RUN uv pip install --system --no-cache --compile-bytecode \
     'pydantic>=2.0' \
     'numpy' \
     'silero-vad>=5.1'
+
+# Build smoke test: load the bundled JIT model, so a torch that cannot fails the
+# build instead of the container's start.
+RUN python -c "from silero_vad import load_silero_vad; load_silero_vad(); print('vad build smoke: OK')"
 
 COPY src/vad_server.py /app/vad_server.py
 
