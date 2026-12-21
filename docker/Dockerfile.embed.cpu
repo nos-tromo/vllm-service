@@ -12,9 +12,11 @@ RUN apt-get update \
 # CPU-only PyTorch from the dedicated index. Same approach as
 # Dockerfile.rerank.cpu — the default PyPI wheel pulls a CUDA build on
 # linux/amd64, pinning to the cpu index avoids that.
+# Pinned to the torch of the CUDA base images; move them together
+# (eval/tests/test_cpu_torch_pins.py).
 RUN uv pip install --system --no-cache --compile-bytecode \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch
+    torch==2.11.0
 
 # Sparse inference uses transformers directly rather than FlagEmbedding.
 # FlagEmbedding pulls ir-datasets → zlib-state, which needs zlib.h to

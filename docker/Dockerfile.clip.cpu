@@ -10,9 +10,11 @@ RUN apt-get update \
 
 # CPU-only PyTorch from the dedicated index — same approach as
 # Dockerfile.gliner.cpu and Dockerfile.rerank.cpu.
+# Pinned to the torch of the CUDA base images; move them together
+# (eval/tests/test_cpu_torch_pins.py).
 RUN uv pip install --system --no-cache --compile-bytecode \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch
+    torch==2.11.0
 
 # CLIP inference uses transformers + Pillow directly, mirroring the
 # legacy in-process implementation that docint used to ship.

@@ -14,9 +14,11 @@ RUN apt-get update \
 # Dockerfile.diarize.cpu / Dockerfile.clip.cpu. Installing torch before
 # openai-whisper means whisper's unpinned `torch` dependency resolves against
 # the CPU wheel already present instead of pulling the default CUDA build.
+# Pinned to the torch of the CUDA base images; move them together
+# (eval/tests/test_cpu_torch_pins.py).
 RUN uv pip install --system --no-cache --compile-bytecode \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch
+    torch==2.11.0
 
 # openai-whisper is the reference decoder Nextext runs in-process; serving it
 # here gives the asr-only shape byte-identical transcripts to the local path.

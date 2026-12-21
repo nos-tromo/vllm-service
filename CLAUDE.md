@@ -639,6 +639,13 @@ exceptions: each installs from its own lock (`docker/topics/uv.lock`,
 a fixed-seed fit; diarize needs them because an unpinned `pyannote.audio` 4.x
 moves under the image (4.1 removed an API the build smoke test used).
 
+The CPU images that install torch (`asr`, `clip`, `diarize`, `embed`, `gliner`,
+`rerank`, `vad`) pin `torch`, and `torchaudio` where they use it, to the torch of
+the CUDA images' PyTorch base (2.11.0). Unpinned, a rebuild picked up torch 2.16,
+which removed `torch.jit.script` and `torch.jit.load`, and broke the gliner build
+and Silero's model load. Dependabot does not read these pins: move them by hand
+with the base image. `eval/tests/test_cpu_torch_pins.py` fails when they differ.
+
 ### Service startup ordering
 
 `depends_on … condition: service_healthy` chains the backends serially:
