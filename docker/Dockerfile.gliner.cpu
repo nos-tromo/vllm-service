@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:70d1035b5e89c347a38af5a3d5dbc3fd4cb343743c4815511542d1cf29d718c8
+FROM ghcr.io/astral-sh/uv:python3.11-trixie-slim@sha256:7912fa31a978a2a88e440cac9342c3e3f0683323bd5d134ce3b05b456ff2c358
 
 # curl is needed for the docker-compose healthcheck against Ray Serve's
 # /-/healthz endpoint. build-essential covers transitive deps that build
