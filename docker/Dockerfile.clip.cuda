@@ -19,7 +19,7 @@ RUN pip install --no-cache-dir --break-system-packages \
     'python-multipart>=0.0.9' \
     'pydantic>=2.0' \
     'transformers>=4.44.2,<5.0' \
-    'pillow>=11.0.0,<12.0.0'
+    'pillow>=13.0.0,<14.0.0'
 
 COPY src/clip_server.py /app/clip_server.py
 
